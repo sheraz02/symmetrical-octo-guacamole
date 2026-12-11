@@ -1,3 +1,4 @@
+// "email.ts"
 import "server-only";
 import type { ContactValues } from "@/lib/contact";
 
@@ -60,8 +61,8 @@ export async function sendInquiry(values: ContactValues, submissionId: string): 
       body: JSON.stringify({
         from: FROM_EMAIL,
         to: [CONTACT_EMAIL],
-        reply_to: values.email,
-        subject: `New inquiry from ${values.name}: ${values.service}`,
+        reply_to: values.email.trim(),
+        subject: `New inquiry from ${values.name}: ${values.service}. ${values.email}`,
         ...buildMessage(values),
       }),
       signal: AbortSignal.timeout(10_000),

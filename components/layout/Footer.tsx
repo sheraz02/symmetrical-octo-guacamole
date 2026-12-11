@@ -78,7 +78,7 @@ export function Footer() {
       </div>
 
       <div className="container-x border-t border-paper/10 py-6 text-sm text-fog">
-        © 2026 REXSIS. All rights reserved.
+        © {new Date().getFullYear()} REXSIS. All rights reserved.
       </div>
     </footer>
   );

@@ -37,7 +37,7 @@ export default function HomePage() {
         {/* <Work /> */}
         <Process />
         <About />
-        {/* <Contact /> */}
+        <Contact />
       </main>
       <Footer />
       <ScrollReveal />

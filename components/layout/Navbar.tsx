@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { navLinks } from "@/lib/site";
+import { brandPaths } from "@/lib/brand-paths";
+import { BrandIcon } from "../ui/BrandIcon";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -79,8 +81,8 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <ButtonLink href="#contact" size="sm" onClick={() => setOpen(false)}>
-            Let&rsquo;s Talk
+          <ButtonLink href="https://calendly.com/sheraz-ahmad8814/30min" target="_blank" size="sm" onClick={() => setOpen(false)}>
+            Book Your Meeting
           </ButtonLink>
           <button
             type="button"

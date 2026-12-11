@@ -14,7 +14,7 @@ export const site = {
 } as const;
 
 export const contactDetails = {
-  email: "sheraz.ahmad8814@gmail.com", // e.g. "hello@rexsis.com"
+  email: "contact@rexsis.com", // e.g. "hello@rexsis.com"
   phone: "+92 315 5488814", // e.g. "+92 300 0000000"
   whatsapp: "https://wa.me/+923155488814", // full link, e.g. "https://wa.me/923000000000"
   location: "8th Floor, Serene Tower, DHA Multan, Pakistan.", // e.g. "Karachi, Pakistan"
