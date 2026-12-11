@@ -2,6 +2,8 @@
  * Brand, contact and navigation details.
  * Fill in the empty strings and the site turns them into real links.
  */
+import type { BrandIconName } from "@/lib/brand-paths";
+
 export const site = {
   name: "REXSIS",
   url: "https://rexsis.com",
@@ -18,7 +20,14 @@ export const contactDetails = {
   location: "8th Floor, Serene Tower, DHA Multan, Pakistan.", // e.g. "Karachi, Pakistan"
 };
 
-export const socialLinks = [
+type SocialLink = {
+  label: string;
+  icon: BrandIconName;
+  href: string;
+};
+
+
+export const socialLinks: SocialLink[] = [
   { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/company/rexsis" },
   // { label: "GitHub", icon: "github", href: "" },
   // { label: "X", icon: "x", href: "" },
