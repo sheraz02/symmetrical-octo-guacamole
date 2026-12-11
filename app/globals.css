@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #111111;
+  --color-graphite: #1a1a1c;
+  --color-paper: #f5f3ed;
+  --color-bone: #ebe8df;
+  --color-stone: #57564f;
+  --color-fog: #a7a69f;
+  --color-cobalt: #3541d9;
+  --color-periwinkle: #a3acff;
+  --color-danger: #a4261d;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    background: var(--color-ink);
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-cobalt);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-periwinkle);
+    outline-offset: 3px;
+  }
+
+  .on-light :focus-visible {
+    outline-color: var(--color-cobalt);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .container-x {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 82rem;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 40rem) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .container-x {
+      padding-inline: 3rem;
+    }
+  }
+
+  .section-y {
+    padding-block: clamp(5rem, 10vw, 9rem);
+  }
+
+  .display {
+    font-stretch: 112%;
+    font-weight: 560;
+    letter-spacing: -0.028em;
+  }
+
+  .h-section {
+    font-size: clamp(2.125rem, 1.2rem + 3.4vw, 3.75rem);
+    line-height: 1.04;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    border: 1px solid #c9c6bc;
+    border-radius: 4px;
+    background: #fff;
+    color: var(--color-ink);
+    padding: 0.75rem 0.875rem;
+    font-size: 1rem; /* 16px stops iOS zooming on focus */
+    transition: border-color 0.2s;
+  }
+
+  .field:hover {
+    border-color: #8f8c82;
+  }
+
+  .field:focus {
+    border-color: var(--color-cobalt);
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  select.field {
+    appearance: none;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Hero: the one orchestrated entrance. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes drop-layer {
+  from {
+    opacity: 0;
+    transform: translateY(-44px);
+  }
+}
+
+@keyframes signal {
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.rise {
+  animation: rise 0.9s var(--ease-out-soft) both;
+}
+
+.layer {
+  animation: drop-layer 1s var(--ease-out-soft) both;
+}
+
+.layer-body {
+  transition: transform 0.45s var(--ease-out-soft);
+}
+
+.layer:hover .layer-body {
+  transform: translateY(-10px);
+}
+
+.layer .plate-top {
+  transition: stroke 0.3s;
+}
+
+.layer:hover .plate-top {
+  stroke: var(--color-periwinkle);
+}
+
+.signal {
+  stroke-dasharray: 14 186;
+  animation: signal 3.2s linear infinite;
+}
+
+.stack-label {
+  font-size: 15px;
+}
+
+@media (max-width: 40rem) {
+  .stack-label {
+    font-size: 23px;
+  }
+}
+
+.menu-item {
+  animation: pop-in 0.4s var(--ease-out-soft) both;
+}
+
+.success-in {
+  animation: rise 0.6s var(--ease-out-soft) both;
+}
+
+/* Scroll reveals. Classes are added by <ScrollReveal>, so content is
+   always visible without JavaScript. */
+.reveal-pending[data-reveal="up"] {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+[data-reveal="up"].reveal-in {
+  transition:
+    opacity 0.8s var(--ease-out-soft) var(--reveal-delay, 0ms),
+    transform 0.8s var(--ease-out-soft) var(--reveal-delay, 0ms);
+}
+
+.reveal-pending[data-reveal="image"] > * {
+  clip-path: inset(0 0 100% 0);
+}
+
+[data-reveal="image"].reveal-in > * {
+  clip-path: inset(0);
+  transition: clip-path 1s var(--ease-out-soft) var(--reveal-delay, 0ms);
+}
+
+.reveal-pending[data-reveal="line"] > * {
+  scale: 0 1;
+}
+
+[data-reveal="line"].reveal-in > * {
+  transition: scale 1.6s var(--ease-out-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
